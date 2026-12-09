@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">🎓 College<span>ERP</span></div>
+
+        <div class="menu-label">MAIN MENU</div>
+        <nav id="navigation">
+            <button class="nav active" data-page="Dashboard">▦ Dashboard</button>
+            <button class="nav" data-page="Students">♙ Students</button>
+            <button class="nav" data-page="Teachers">♧ Teachers</button>
+            <button class="nav" data-page="Parents">♧ Parents</button>
+            <button class="nav" data-page="Academics">▤ Academics</button>
+            <button class="nav" data-page="Attendance">◷ Attendance</button>
+            <button class="nav" data-page="Examinations">▣ Examinations</button>
+            <button class="nav" data-page="Assignments">✎ Assignments</button>
+            <button class="nav" data-page="Fees & Payments">₹ Fees & Payments</button>
+            <button class="nav" data-page="Timetable">▦ Timetable</button>
+            <button class="nav" data-page="Library">▤ Library</button>
+            <button class="nav" data-page="Transport">▱ Transport</button>
+            <button class="nav" data-page="Hostel">⌂ Hostel</button>
+            <button class="nav" data-page="Reports">▥ Reports</button>
+            <button class="nav" data-page="Settings">⚙ Settings</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div>College Management System</div>
+            <small>Administration Portal</small>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2 id="pageTitle">Dashboard</h2>
+                <p id="pageSubtitle">Welcome to your college management portal.</p>
+            </div>
+
+            <div class="top-actions">
+                <span>🔔</span>
+                <span>✉</span>
+                <div class="profile">👤 <span id="adminName">Admin</span></div>
+            </div>
+        </header>
+
+        <div id="dashboardPage">
+
+            <section class="stats">
+                <article class="stat blue">
+                    <div>♙</div>
+                    <p>Total Students</p>
+                    <h2 id="studentCount">0</h2>
+                    <small>Registered students</small>
+                </article>
+
+                <article class="stat green">
+                    <div>♧</div>
+                    <p>Total Teachers</p>
+                    <h2 id="teacherCount">0</h2>
+                    <small>Registered teachers</small>
+                </article>
+
+                <article class="stat cyan">
+                    <div>◷</div>
+                    <p>Attendance Today</p>
+                    <h2 id="attendanceCount">0%</h2>
+                    <small>Based on today's records</small>
+                </article>
+
+                <article class="stat orange">
+                    <div>₹</div>
+                    <p>Fees Collection</p>
+                    <h2 id="feeCount">₹0</h2>
+                    <small>Payments received</small>
+                </article>
+
+                <article class="stat purple">
+                    <div>♙</div>
+                    <p>Total Parents</p>
+                    <h2 id="parentCount">0</h2>
+                    <small>Registered parents</small>
+                </article>
+            </section>
+
+            <section class="dashboard-grid">
+
+                <article class="card attendance-card">
+                    <div class="card-heading">
+                        <h3>Attendance Overview</h3>
+                        <span>This Week</span>
+                    </div>
+                    <canvas id="attendanceChart"></canvas>
+                    <p class="chart-note">Attendance percentage from your records.</p>
+                </article>
+
+                <article class="card">
+                    <div class="card-heading">
+                        <h3>Recent Activities</h3>
+                        <span>Latest</span>
+                    </div>
+                    <div id="activities" class="activities">
+                        <p class="empty">No activities yet.</p>
+                    </div>
+                </article>
+
+            </section>
+
+            <section class="card quick-card">
+                <h3>Quick Actions</h3>
+                <div class="quick-actions">
+                    <button data-quick="Students">👨‍🎓<span>Add Student</span></button>
+                    <button data-quick="Attendance">☑<span>Take Attendance</span></button>
+                    <button data-quick="Assignments">📝<span>Create Assignment</span></button>
+                    <button data-quick="Fees & Payments">₹<span>Collect Fees</span></button>
+                    <button data-quick="Reports">📊<span>Generate Report</span></button>
+                    <button data-quick="Teachers">👩‍🏫<span>Add Teacher</span></button>
+                </div>
+            </section>
+
+        </div>
+
+        <section id="modulePage" class="card module-page" hidden>
+
+            <div class="module-heading">
+                <h3 id="moduleTitle">Students</h3>
+                <button id="addButton">+ Add New</button>
+            </div>
+
+            <div id="formArea" hidden>
+                <h3 id="formHeading">Add Record</h3>
+                <form id="recordForm">
+                    <div id="formFields" class="form-grid"></div>
+                    <div class="form-actions">
+                        <button type="submit" id="saveButton">Save Record</button>
+                        <button type="button" id="cancelButton" class="secondary">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="table-toolbar">
+                <input type="search" id="searchInput"
+                       placeholder="Search records...">
+                <span id="recordCount">0 records</span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead id="tableHead"></thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 College Management System | All Rights Reserved
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
